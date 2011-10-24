@@ -32,5 +32,6 @@ ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run 
 ### 6. Test your server using objectfabric.examples/part01/helloworld/Client.java
    * Change “localhost” to your instance public DNS
    * Launch by right-clicking Client.java in Package Explorer -> Debug As -> Java app
+
 ### 7. You’re all set!
-   * You can deploy your own server by customizing build.xml from objectfabric.examples
+   You can deploy your own server by customizing build.xml from objectfabric.examples
