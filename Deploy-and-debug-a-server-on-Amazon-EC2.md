@@ -13,7 +13,7 @@ ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run 
 
 ### 3. Unzip and import ObjectFabric projects in Eclipse
 
-![Import Projects](images/import.png)
+   ![Import Projects](images/import.png)
 
 ### 4. Write settings about your EC2 instance to objectfabric.examples/build.xml
    * Set ‘public dns‘ from AWS Management Console bottom panel for your instance
@@ -27,7 +27,7 @@ ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run 
       * On first execution, type yes to add the ec2 instance to known_hosts
    * Run task ‘deploy and start’ in objectfabric.examples
 
-![Ant Tasks](images/deploy.png)
+   ![Ant Tasks](images/deploy.png)
 
 ### 6. Test your server using objectfabric.examples/part01/helloworld/Client.java
    * Change “localhost” to your instance public DNS
