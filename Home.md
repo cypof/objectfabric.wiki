@@ -7,17 +7,17 @@ Please first read the [overview](http://objectfabric.com) if you have not alread
 ## Table of Contents
 
 <ol>
- <li><a href="wiki/Home#architecture">Architecture</a></li>
- <li><a href="wiki/Home#api">API</a></li>
+ <li><a href="wiki/Home#wiki-architecture">Architecture</a></li>
+ <li><a href="wiki/Home#wiki-api">API</a></li>
  <ol>
-  <li><a href="wiki/Home#connectivity">Connectivity</a></li>
-  <li><a href="wiki/Home#immutable">Immutable Objects</a></li>
-  <li><a href="wiki/Home#transactional">Transactional Objects</a></li>
+  <li><a href="wiki/Home#wiki-connectivity">Connectivity</a></li>
+  <li><a href="wiki/Home#wiki-immutable">Immutable Objects</a></li>
+  <li><a href="wiki/Home#wiki-transactional">Transactional Objects</a></li>
   <ol>
-   <li><a href="wiki/Home#arrays">Arrays and Collections</a></li>
-   <li><a href="wiki/Home#custom">Custom Objects</a></li>
+   <li><a href="wiki/Home#wiki-arrays">Arrays and Collections</a></li>
+   <li><a href="wiki/Home#wiki-custom">Custom Objects</a></li>
   </ol>
-  <li><a href="wiki/Home#replication">Replication</a></li>
+  <li><a href="wiki/Home#wiki-replication">Replication</a></li>
   <li><a href="wiki/Home#persistence">Persistence</a></li>
   <li><a href="wiki/Home#transactions">Transactions</a></li>
   <li><a href="wiki/Home#reference">Reference</a></li>
@@ -75,7 +75,7 @@ Here is an example of establishing a socket connection between two Java processe
 
 This code is very similar on other platforms. On GWT you need to use an HTTPClient instead of SocketClient, and on .NET callbacks are replaced by delegates. All implementations can communicate with any other as the format is shared.
 
-<h3 name="immutable Objects">Immutable Objects</h3>
+<h3 name="immutable">Immutable Objects</h3>
 
 Applications can exchange messages as text, encoded by your application in e.g. JSON or XML. In addition to strings, ObjectFabric can transfer several other basic types like dates or byte arrays, and transactional objects. When receiving an object over a network, the appropriate type is picked for the local platform. E.g. if a JVM sends a Date to a .NET process, it will be deserialized as the closest DateTime value. The list of basic types and relations between Java/GWT and .NET types can be found in class `com.objectfabric.ImmutableClass`.
 
