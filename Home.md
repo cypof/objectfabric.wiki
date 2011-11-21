@@ -67,7 +67,7 @@ Dependencies can be added through extensions. Extensions can plug into the chang
 
 ## <a name="api">API</a>
 
-<h3 name="connectivity">Connectivity</h3>
+### <a name="connectivity">Connectivity</a>
 
 Here is an example of establishing a socket connection between two Java processes. Each side can then send objects using the `send` method and receive them on their `onReceived` callback.
 
@@ -75,7 +75,7 @@ Here is an example of establishing a socket connection between two Java processe
 
 This code is very similar on other platforms. On GWT you need to use an HTTPClient instead of SocketClient, and on .NET callbacks are replaced by delegates. All implementations can communicate with any other as the format is shared.
 
-<h3 name="immutable">Immutable Objects</h3>
+### <a name="immutable">Immutable Objects</a>
 
 Applications can exchange messages as text, encoded by your application in e.g. JSON or XML. In addition to strings, ObjectFabric can transfer several other basic types like dates or byte arrays, and transactional objects. When receiving an object over a network, the appropriate type is picked for the local platform. E.g. if a JVM sends a Date to a .NET process, it will be deserialized as the closest DateTime value. The list of basic types and relations between Java/GWT and .NET types can be found in class `com.objectfabric.ImmutableClass`.
 
@@ -83,7 +83,7 @@ Basic types are considered immutable. ObjectFabric divides objects into two cate
 
 ObjectFabric also does not track identity for immutable objects. When sent to another process, they are fully deserialized into a new remote instance each time, as is usual for messages. It is possible to plug-in custom serializers to support additional immutable types. ObjectFabric provides for example a JavaSerializer class that allows any java.io.Serializable object to be sent as a message, but only between JVMs.
 
-<h3 name="transactional">Transactional Objects</h3>
+### <a name="transactional">Transactional Objects</a>
 
 ObjectFabric provides special objects that support replication, persistence and transactions. They are referred to as transactional objects and extend `com.objectfabric.TObject`. Changes on a TObject are tracked as soon as it is instantiated, and streamed to processes and stores it has been sent to or loaded from.
 
@@ -91,7 +91,7 @@ In a distributed setting, transactional objects maintain unique identities. Each
 
 Unlike many data grids or distributed caches, ObjectFabric does not constrain developers to a key/value or tree-shaped data model. Transactional objects can freely reference each other, and form graphs including collections as required by object-oriented design.
 
-<h4 name="arrays">Arrays and Collections</h4>
+#### <a name="arrays">Arrays and Collections</a>
 
 ObjectFabric provides a set of transactional arrays and collections. Like immutable types, when sent over the network, they are materialized on the other end using the implementation that corresponds to the local platform.
 
@@ -129,7 +129,7 @@ It is possible to get notified of changes by registering listeners. Here is an e
 
 If an entry is added to the map by executing `map.put("key", "value")`, potentially on another thread or process, the listener will be invoked. In Java, arrays accept instances of FieldListener, lists instances of ListListener, and maps and sets instances of KeyListener. On .NET, they implement INotifyCollectionChanged instead, which enables data-binding. Listeners and events are invoked on a thread pool by default, but an executor can be provided, e.g. to execute all callbacks on a UI thread.
 
-<h4 name="custom">Custom Objects</h4>
+#### <a name="custom">Custom Objects</a>
 
 New classes can be defined through code generation. ObjectFabricâ€™s code generator takes a class definition as an XML file or SQL data model, and generates Java or C# code. We are currently working on additional input methods, like DSLs and reflection-based tools, e.g. to generate classes that implements given interfaces. Code generation might feel cumbersome but it is actually a convenient and powerful way to express a data model. Here is an overview that also highlights arguments for why code generation makes sense in this case.
 
@@ -150,7 +150,7 @@ Generated classes also support change notification. .NET classes implement INoti
         }
     });
 
-<h3 name="replication">Replication</h3>
+### <a name="replication">Replication</a>
 
 Replication starts when a transactional object is sent to another process. Here is an example with a transactional map sent from a server to a client. If client code adds a new key/value pair, it is propagated to the serverâ€™s replica. Code on the server can get notified by registering a listener:
 
@@ -174,7 +174,7 @@ The class Site represents a location for a replica of a distributed object. It u
 
 Please refer to the API reference for detailed descriptions.
 
-<h3 name="persistence">Persistence</h3>
+### <a name="persistence">Persistence</a>
 
 If a trunk has been created with a store, its objects can be persisted. A store has a root object. Every object referenced by the root also gets stored. Here is an example that stores an object in a file store, then creates a reference from it to store a second object. It is described in more details in the getting started section.
 
@@ -199,7 +199,7 @@ ObjectFabric separates storage and indexing/querying. Most, if not all of an app
 
 Indexes are not linked to persistence, they can index in-memory objects, and they do not need to be durable as they can always be rebuilt from a store. Indexes contain the indexed object fields, and an id to allow fetching the full object from memory or a store.
 
-<h3 name="transactions">Transactions</h3>
+### <a name="transactions">Transactions</a>
 
 Transactions are made possible by a powerful Software Transactional Memory implementation described in the Internals chapter. They help with concurrent programming, error recovery by roll-backing partial updates, performance by allowing speculative execution while waiting for previous acknowledgements, and more. The Java API is the following:
 
@@ -218,13 +218,13 @@ Transactions, like replication, are optimistic. They do not acquire locks, but c
 
 ObjectFabric is inspired from source control systems, where branches are started from a "trunk". Transactions are children of a root transaction called a trunk. It is used as the abstraction for a partition as described earlier. Objects are also part of a trunk. They can reference objects from another trunk, but have to be updated in different transactions. A transaction cannot span multiple trunks.
 
-<h3 name="reference">Reference</h3>
+### <a name="reference">Reference</a>
 
 The [API Reference](http://objectfabric.com/javadoc) describes the Java version. The GWT version is almost identical. The .NET version is functionally equivalent but uses different conventions. Mainly, it uses properties and events, and asynchronous methods use `Task` instead of callbacks to be compatible with C# and VB `async`.
 
-<h2 name="gettingStarted">Getting Started</h2>
+## <a name="gettingStarted">Getting Started</a>
 
-<h3 name="gettingStarted_hello">Hello World</h3>
+### <a name="gettingStarted_hello">Hello World</a>
 
 Any self-respecting tutorial starts with a Hello Word. This shows how to send a simple text string between Java, .NET, and Web applications, starting from scratch.
 
@@ -253,49 +253,49 @@ Any self-respecting tutorial starts with a Hello Word. This shows how to send a 
 6. Test the Hello World JavaScript sample
     * In construction
 
-<h3 name="gettingStarted_model">Object Model</h3>
+### <a name="gettingStarted_model">Object Model</a>
 
 This example shows some of the types provided by ObjectFabric, and how to define your own. It is similar to Hello Word, but also sends primitives, collections, and objects generated from an XML description.
 
 Class /generator/Main.java shows how to generate Java and C# classes from an object model definition. Here, the Java, GWT and .NET versions share the same UID, so they will be seen as the same by ObjectFabric, and can exchange objects with each other. Class names are ignored by the serialization mechanism, so packages can be changed between platforms, e.g. to conform to conventions.
 
-<h3 name="gettingStarted_replication">Replication</h3>
+### <a name="gettingStarted_replication">Replication</a>
 
 This example registers listeners on two transactional objects (MyClass & TSet) in one process (Server), and modifies those objects in another process (Client). Listeners are invoked on the server as notification of the changes made on the client.
 
 Notifications also work the other way, from server to client.
 
-<h3 name="gettingStarted_stores">Stores</h3>
+### <a name="gettingStarted_stores">Stores</a>
 
 Shows how to make objects persistent. This particular example uses a file store, and shows how get acknowledgement that data is safely stored on disk, either synchronously, passing a callback or using a Future. Transactions can be used to batch several updates, to maintain data consistency or for performance.
 
-<h3 name="gettingStarted_indexes">Indexes</h3>
+### <a name="gettingStarted_indexes">Indexes</a>
 
 Shows how to index and query objects. This particular example uses SQLite to perform full-text search over objects. In this case, objects are added manually to a store and indexed during the process, and retrieved later using various queries. In other cases, objects can be automatically stored and indexed by some of their fields.
 
-<h3 name="gettingStarted_transactions">Transactions</h3>
+### <a name="gettingStarted_transactions">Transactions</a>
 
 Performs transactions on objects, using either direct calls on a transaction objects, or the `run` static method. Closed inner transactions are supported. The multi-threaded example shows that each thread always sees a consistent view of memory, even as other threads concurrently modify the same objects.
 
 This example is also an overview of trunks, the "root" transaction that ObjectFabric uses as a partitioning abstraction. When creating an object or starting a transaction, it is possible to specify which trunk it will belong to. A trunk can be associated with a store, in which case its objects can be made persistent.
 
-<h3 name="gettingStarted_methods">Methods</h3>
+### <a name="gettingStarted_methods">Methods</a>
 
 ObjectFabric allows methods to be defined on transactional objects. Using an XML object definition for example, a method is declared like a class, with a set of arguments, and a return type. The generator produces several overloads, allowing execution on an executor and asynchronous invocation. The implementation should not be written in the generated code to avoid losing it when regenerating the class. Instead on Java you can extends the class as in this example. On C# it is also possible to use partial classes.
 
 If the target object is a replica, methods will by default be executed in the process which created the object. Methods can be invoked across platforms. As a performance remark, arguments and return values are part of the replication infrastructure. If you pass transactional objects already known on both sides, their content does not need to be serialized and ObjectFabric sends only short ids.
 
-<h3 name="gettingStarted_tls">TLS</h3>
+### <a name="gettingStarted_tls">TLS</a>
 
 How to create secure socket connections between Java, .NET and Web applications.
 
-<h3 name="gettingStarted_versioning">Versioning</h3>
+### <a name="gettingStarted_versioning">Versioning</a>
 
 This sample shows how to read an object from the store of an old version of an application. Class names are ignored by the serialization mechanism, so an application can contain two versions of a generated object model. The old version is renamed to another package, e.g. myPackage.v1, and the new model is generated. Application code can then use `instanceof` to test if an object read from a store or network is from the new or old version, and convert objects if necessary.
 
-<h2 name="samples">Samples</h2>
+## <a name="samples">Samples</a>
 
-<h3 name="images">Images</h3>
+### <a name="images">Images</a>
 
 This sample demonstrates replication by letting the user drag images on the screen, and see images moving in sync on other processes. When you launch Images.java, it starts a server, if you launch more instances, they will connect to the existing server instead and synchronize images positions.
 
@@ -305,11 +305,11 @@ The architecture is very simple, the server creates a set of images, and share i
 
 Processes also register listeners on images, so that dragging one will raise listeners on all processes and induce redraw to that the images moves.  
 
-<h3 name="chess">Chess</h3>
+### <a name="chess">Chess</a>
 
 TODO
 
-<h2 name="deploy">Deploy on EC2 in one (double) click</h2>
+## <a name="deploy">Deploy on EC2 in one (double) click</a>
 
 ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run from a command line and is built-in if you use Eclipse. Here is how to deploy our previous Hello Word sample server to Amazon EC2:
 
@@ -342,13 +342,13 @@ ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run 
 1. You’re all set!
    You can deploy your own server by customizing build.xml from objectfabric.examples
 
-<h2 name="internals">Internals</h2>
+## <a name="internals">Internals</a>
 
-<h3 name="stm">Transactional Memory</h3>
+### <a name="stm">Transactional Memory</a>
 
 ObjectFabric is based on a [Software Transactional Memory](http://en.wikipedia.org/wiki/Software_transactional_memory). Transactional memories are an attempt to simplify multithreaded programming and make software more robust. The idea is to use transactions when modifying memory, in the same way it can be done with a database.
 
-<h4 name="handling">Handling Failures</h4>
+#### <a name="handling">Handling Failures</a>
 
 An often overlooked benefit of a TM is that it simplifies the way developers handle failures. Many applications do not even try to restore their data structures to a consistent state when an exception occurs. They either crash immediately, or catch the exception and attempt to continue. If a data structure has been corrupted, the application might exhibit undefined behavior. It can crash randomly later, leaving few hints to developers about the root cause of the problem. It can also corrupt a database or a file.
 
@@ -357,7 +357,7 @@ Hardening an application in this case involves writing compensating code in catc
 When objects are modified using transactions, it is no longer necessary to write compensating code. When an exception occurs, the current transaction can be aborted. Updates are automatically rollbacked, and the application returns to its previous consistent state. This is made possible since transactional memories exhibit the A of the well-known ACID databases properties, i.e., atomicity. A fully transactional application atomically jumps from a consistent state to the next, keeping intermediary values of objects private to each thread. Software can be made more robust with less work.
 Transactional memories also exhibit the I in ACID, for isolation, which means several transactions can run isolated from each other in a multithreaded application.
 
-<h4 name="concurrent">Concurrent Programming</h4>
+#### <a name="concurrent">Concurrent Programming</a>
 
 The main benefit of a TM, particularly today since processors are made of more and more cores, is to simplify concurrency. Instead of using locks to serialize access to objects, updates are done in the context of transactions. Current STMs show higher performance overheads than locking, but remove a lot of the complexity of the later. They allow developers to ignore issues like lock ordering to avoid deadlocks, or having to analyze internal locking scheme of components to deal with non-composability. Non-composability means that two components which are correctly protected by locks when used separately can exhibit incorrect behaviors when used together.
 
@@ -371,7 +371,7 @@ Here is a schema of two threads taking snapshots, running in isolation, and merg
 
 ![Transactions](wiki/images/transactions.png)
 
-<h4 name="performance">Performance</h4>
+#### <a name="performance">Performance</a>
 
 By default, if a transaction is not running, every read and write to a transactional object creates and commits a transaction. This is done by the code generated in each getter and setter. When performing several reads or writes in a row, it is preferable to start a transaction and do all operations in its context. This way, only one transaction is committed. This can be done automatically by overriding AutoCommitPolicy, as shown e.g., by SwingConfig. This class is used for Swing applications and let the UI thread do several changes on a transaction before doing a commit.
 
@@ -387,7 +387,7 @@ The second run (Figure 2) varies transaction length and conflict probability bet
 
 Here again, performance exceeds that of the non-transactional map, but only for long transactions. In the worst case, with one key per benchmark, transactional logs show a very high retry count, around 3.5 times the number of transactions, and relatively independent from transaction length. This result seems intuitive for 8 concurrent transactions of same length: one of them will commit first, the second one will retry once, the third two times etc. for an approximate retry count of 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28 = 3.5 * 8.
 
-<h3 name="extensions">Extensions</h3>
+### <a name="extensions">Extensions</a>
 
 ObjectFabric provides an API for extensions to register and interact with the transactional memory. Extensions can intercept transactions before they commit, or be notified after a commit. Logger is an extension which writes textual descriptions of commits after they occur. Extensions have access to the target transactional object, previous and current values, and initiating connection in a distributed setting, which can have the authenticated user. It allows Logger to create detailed descriptions like â€œUser Joe changed Amount on Order from 4 to 5 from IP x.x.x.x at 4:30 PM.â€�
 
@@ -403,6 +403,6 @@ Persistence work the same way, by intercepting and serializing transactions to a
 
 The extension mechanism can be used to add any kind of behavior to transactions, and we welcome users to experiment with their own. For example, persistence introduced the D in ACID, for durability. We are now working on an extension to achieve the C for consistency, by enforcing constraints or rules on transactional objects in addition to the type system. Constraints would be evaluated before transaction commit, like persistence. If a constraint is violated, the commit would fails. To carry on the source-control analogy, it would be like a developer running tests to ensure the code is still in a valid state before committing changes.
 
-<h2 name="status">Development Status</h2>
+## <a name="status">Development Status</a>
 
 TODO
