@@ -18,39 +18,39 @@ Please first read the [overview](http://objectfabric.com) if you have not alread
    <li><a href="wiki/Home#wiki-custom">Custom Objects</a></li>
   </ol>
   <li><a href="wiki/Home#wiki-replication">Replication</a></li>
-  <li><a href="wiki/Home#persistence">Persistence</a></li>
-  <li><a href="wiki/Home#transactions">Transactions</a></li>
-  <li><a href="wiki/Home#reference">Reference</a></li>
+  <li><a href="wiki/Home#wiki-persistence">Persistence</a></li>
+  <li><a href="wiki/Home#wiki-transactions">Transactions</a></li>
+  <li><a href="wiki/Home#wiki-reference">Reference</a></li>
  </ol>
- <li><a href="wiki/Home#gettingStarted">Getting Started</a></li>
+ <li><a href="wiki/Home#wiki-gettingStarted">Getting Started</a></li>
  <ol>
-  <li><a href="wiki/Home#gettingStarted_hello">Hello World</a></li>
-  <li><a href="wiki/Home#gettingStarted_model">Object Model</a></li>
-  <li><a href="wiki/Home#gettingStarted_replication">Replication</a></li>
-  <li><a href="wiki/Home#gettingStarted_stores">Stores</a></li>
-  <li><a href="wiki/Home#gettingStarted_indexes">Indexes</a></li>
-  <li><a href="wiki/Home#gettingStarted_transactions">Transactions</a></li>
-  <li><a href="wiki/Home#gettingStarted_methods">Methods</a></li>
-  <li><a href="wiki/Home#gettingStarted_tls">TLS</a></li>
-  <li><a href="wiki/Home#gettingStarted_versioning">Versioning</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_hello">Hello World</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_model">Object Model</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_replication">Replication</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_stores">Stores</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_indexes">Indexes</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_transactions">Transactions</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_methods">Methods</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_tls">TLS</a></li>
+  <li><a href="wiki/Home#wiki-gettingStarted_versioning">Versioning</a></li>
  </ol>
- <li><a href="wiki/Home#samples">Samples</a></li>
+ <li><a href="wiki/Home#wiki-samples">Samples</a></li>
  <ol>
-  <li><a href="wiki/Home#images">Images</a></li>
-  <li><a href="wiki/Home#chess">Chess</a></li>
+  <li><a href="wiki/Home#wiki-images">Images</a></li>
+  <li><a href="wiki/Home#wiki-chess">Chess</a></li>
  </ol>
- <li><a href="wiki/Home#deploy">Deploy on EC2 in one (double) click</a></li>
- <li><a href="wiki/Home#internals">Internals</a></li>
+ <li><a href="wiki/Home#wiki-deploy">Deploy on EC2 in one (double) click</a></li>
+ <li><a href="wiki/Home#wiki-internals">Internals</a></li>
  <ol>
-  <li><a href="wiki/Home#stm">Transactional Memory</a></li>
+  <li><a href="wiki/Home#wiki-stm">Transactional Memory</a></li>
   <ol>
-   <li><a href="wiki/Home#handling">Handling Failures</a></li>
-   <li><a href="wiki/Home#concurrent">Concurrent Programming</a></li>
-   <li><a href="wiki/Home#performance">Performance</a></li>
+   <li><a href="wiki/Home#wiki-handling">Handling Failures</a></li>
+   <li><a href="wiki/Home#wiki-concurrent">Concurrent Programming</a></li>
+   <li><a href="wiki/Home#wiki-performance">Performance</a></li>
   </ol>
-  <li><a href="wiki/Home#extensions">Extensions</a></li>
+  <li><a href="wiki/Home#wiki-extensions">Extensions</a></li>
  </ol>
- <li><a href="wiki/Home#status">Development Status</a></li>
+ <li><a href="wiki/Home#wiki-status">Development Status</a></li>
 </ol>
 
 ## <a name="architecture">Architecture</a>
