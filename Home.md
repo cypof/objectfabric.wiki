@@ -6,35 +6,35 @@ Please first read the [overview](http://objectfabric.com) if you have not alread
 
 ## Table of Contents
 
-   1. [Architecture](#Architecture)
-   2. API
-      2.1. Connectivity
-      2.2. Immutable Objects
-      2.3. Transactional Objects
-         2.3.1. Arrays and Collections
-         2.3.2. Custom Objects
-      2.4. Replication
-      2.5. Persistence
-      2.6. Transactions
-      2.7. Reference
-   3. Getting Started
-      3.1. Hello World
-      3.2. Object Model
-      3.3. Replication
-      3.4. Stores
-      3.5. Indexes
-      3.6. Transactions
-      3.7. Methods
-      3.8. TLS
-      3.9. Versioning
-   4. Samples
-      4.1. Chess
-      4.2. 
-   5. Deploy on EC2 in one (double) click
-   6. Internals
-      5.1. Transactional Memory
-      5.2. Extensions
-   7. Development Status
+    1. [Architecture](#Architecture)
+    2. API
+        2.1. Connectivity
+        2.2. Immutable Objects
+        2.3. Transactional Objects
+            2.3.1. Arrays and Collections
+            2.3.2. Custom Objects
+        2.4. Replication
+        2.5. Persistence
+        2.6. Transactions
+        2.7. Reference
+    3. Getting Started
+        3.1. Hello World
+        3.2. Object Model
+        3.3. Replication
+        3.4. Stores
+        3.5. Indexes
+        3.6. Transactions
+        3.7. Methods
+        3.8. TLS
+        3.9. Versioning
+    4. Samples
+        4.1. Chess
+        4.2. 
+    5. Deploy on EC2 in one (double) click
+    6. Internals
+        5.1. Transactional Memory
+        5.2. Extensions
+    7. Development Status
 
 ## <a name="Architecture">Architecture</a> 
 
@@ -78,21 +78,21 @@ Unlike many data grids or distributed caches, ObjectFabric does not constrain de
 
 ObjectFabric provides a set of transactional arrays and collections. Like immutable types, when sent over the network, they are materialized on the other end using the implementation that corresponds to the local platform.
 
-   - Array-equivalents for each supported immutable type and for transactional objects.
-      - Java & GWT: TArray[Type] set of classes.
-      - .NET: generic TArray class.
-   - Lists
-      - Java & GWT: class TList implements interface List.
-      - .NET: TList implements interface IList.
-   - Hash Sets
-      - Java & GWT: TSet implements interface Set.
-      - .NET: TSet implements interface ISet.
-   - Hash Maps
-      - Java & GWT: TMap implements interface Map.
-      - .NET: TDictionary implements interface IDictionary.
-   - Lazy Maps
-      - Java & GWT: LazyMap is a subset of Map.
-      - .NET: LazyDictionary is a subset of IDictionary.
+    - Array-equivalents for each supported immutable type and for transactional objects.
+        - Java & GWT: TArray[Type] set of classes.
+        - .NET: generic TArray class.
+    - Lists
+        - Java & GWT: class TList implements interface List.
+        - .NET: TList implements interface IList.
+    - Hash Sets
+        - Java & GWT: TSet implements interface Set.
+        - .NET: TSet implements interface ISet.
+    - Hash Maps
+        - Java & GWT: TMap implements interface Map.
+        - .NET: TDictionary implements interface IDictionary.
+    - Lazy Maps
+        - Java & GWT: LazyMap is a subset of Map.
+        - .NET: LazyDictionary is a subset of IDictionary.
 
 JavaScript equivalents are in construction. Collections behave as closely as possible to usual implementations like ArrayList or Dictionary. LazyMap and LazyDictionary are simplified maps that load values on demand. If a process receives a lazy map from a server or loads one from a store, its content is not retrieved initially. Values are loaded on demand one key at a time.
 
