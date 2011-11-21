@@ -1,4 +1,4 @@
-ï»¿## Introduction
+## Introduction
 
 Welcome to this Wiki. It will quickly get you started with ObjectFabric, going through an overview of its architecture, API and samples. The remaining sections delve into the internals, and summarize the development status of each feature and extension.
 
