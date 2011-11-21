@@ -40,7 +40,7 @@ Please first read the [overview](http://objectfabric.com) if you have not alread
 
 ObjectFabric is primarily a Java library. It is symmetric between clients and servers and does not have complex dependencies, so that it can be recompiled to other platforms. [Google Web Toolkit](http://code.google.com/webtoolkit) compiles it to JavaScript so it can run in-browser, and [IKVM](http://www.ikvm.net) to .NET and [MonoTouch](http://xamarin.com/monotouch) for native execution on the Microsoft ecosystem and iOS. It is lightweight and packaged as a single jar for Java and dll for .NET.
 
-![Overview](images/overview.png)
+![Overview](/images/overview.png)
 
 Each platform gets a different communication layer. The Java version features a high-performance NIO implementation which can establish and receive direct socket connections. It also accepts connections over http from the Google Web Toolkit and JavaScript versions, which use cross-domain XMLHttpRequest long polling, or WebSocket. Asynchronous sockets are used on .NET. All versions implement TLS encryption using their respective native platform support.
 
