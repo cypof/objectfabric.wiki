@@ -1,4 +1,3 @@
-
 ## Introduction
 
 Welcome to this Wiki. It will quickly get you started with ObjectFabric, going through an overview of its architecture, API and samples. The remaining sections delve into the internals, and summarize the development status of each feature and extension.
@@ -54,7 +53,7 @@ Please first read the [overview](http://objectfabric.com) if you have not alread
  <li><a href="wiki/Home#status">Development Status</a></li>
 </ol>
 
-<h2 name="architecture">Architecture</h2> 
+## <a name="architecture">Architecture</a>
 
 ObjectFabric is primarily a Java library. It is symmetric between clients and servers and does not have complex dependencies, so that it can be recompiled to other platforms. [Google Web Toolkit](http://code.google.com/webtoolkit) compiles it to JavaScript so it can run in-browser, and [IKVM](http://www.ikvm.net) to .NET and [MonoTouch](http://xamarin.com/monotouch) for native execution on the Microsoft ecosystem and iOS. It is lightweight and packaged as a single jar for Java and dll for .NET.
 
@@ -66,7 +65,7 @@ Each platform gets a different communication layer. The Java version features a 
 
 Dependencies can be added through extensions. Extensions can plug into the change tracking mechanism, e.g. for automatic logging. Each platform supports a different set of extensions, e.g. a Java process can use a Lucene connector to do full-text search over objects, while a Windows Phone 7 application can use a SQL CE based extension for persistence.
 
-<h2 name="api">API</h2>
+## <a name="api">API</a>
 
 <h3 name="connectivity">Connectivity</h3>
 
