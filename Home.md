@@ -131,7 +131,7 @@ If an entry is added to the map by executing `map.put("key", "value")`, potentia
 
 #### <a name="custom">Custom Objects</a>
 
-New classes can be defined through code generation. ObjectFabricâ€™s code generator takes a class definition as an XML file or SQL data model, and generates Java or C# code. We are currently working on additional input methods, like DSLs and reflection-based tools, e.g. to generate classes that implements given interfaces. Code generation might feel cumbersome but it is actually a convenient and powerful way to express a data model. Here is an overview that also highlights arguments for why code generation makes sense in this case.
+New classes can be defined through code generation. ObjectFabric's code generator takes a class definition as an XML file or SQL data model, and generates Java or C# code. We are currently working on additional input methods, like DSLs and reflection-based tools, e.g. to generate classes that implements given interfaces. Code generation might feel cumbersome but it is actually a convenient and powerful way to express a data model. Here is an overview that also highlights arguments for why code generation makes sense in this case.
 
 * Design your data model once, and use it on any platform. Each code version gets the right conventions (e.g. getters and setters on Java/GWT, properties and INotifyPropertyChanged for data-binding on .NET), so that you get optimal tooling and debugging support. The GWT version in particular needs to be generated as it does not support runtime operations like byte-code weaving, and lacks reflection for attribute-based declarations.
 * Code generation saves you from a lot of boilerplate code. One line of XML generates a getter and setter, static metadata to replace reflection on GWT, transaction support, and typed serialization code to validate input streams and for absolute best performance.
@@ -152,13 +152,13 @@ Generated classes also support change notification. .NET classes implement INoti
 
 ### <a name="replication">Replication</a>
 
-Replication starts when a transactional object is sent to another process. Here is an example with a transactional map sent from a server to a client. If client code adds a new key/value pair, it is propagated to the serverâ€™s replica. Code on the server can get notified by registering a listener:
+Replication starts when a transactional object is sent to another process. Here is an example with a transactional map sent from a server to a client. If client code adds a new key/value pair, it is propagated to the server's replica. Code on the server can get notified by registering a listener:
 
 ![API](wiki/images/replication.png)
 
 ObjectFabric does not support eventual consistency, every write on a distributed object is ordered by one server. For scalability purposes, objects can be partitioned. Each partition can have a different master. Partitions are called Trunks, by analogy with source control systems (C.f. Transactions).
 
-Each process has a default trunk, created on start. By default, objects and transactions created locally are part of it. When a client connects to a server it can set the serverâ€™s trunk as its new default, so that all objects and transactions created on the client are coordinated by the server.
+Each process has a default trunk, created on start. By default, objects and transactions created locally are part of it. When a client connects to a server it can set the server's trunk as its new default, so that all objects and transactions created on the client are coordinated by the server.
 
 Objects can reference objects from other trunks, but there is no ordering guaranty between trunks. If a thread writes an object from trunk A and then another from trunk B, change notifications can be raised in the order B then A. Change tracking and notifications in a single trunk are ordered, which is relevant e.g. for accurate logging.
 
@@ -389,13 +389,13 @@ Here again, performance exceeds that of the non-transactional map, but only for 
 
 ### <a name="extensions">Extensions</a>
 
-ObjectFabric provides an API for extensions to register and interact with the transactional memory. Extensions can intercept transactions before they commit, or be notified after a commit. Logger is an extension which writes textual descriptions of commits after they occur. Extensions have access to the target transactional object, previous and current values, and initiating connection in a distributed setting, which can have the authenticated user. It allows Logger to create detailed descriptions like â€œUser Joe changed Amount on Order from 4 to 5 from IP x.x.x.x at 4:30 PM.â€�
+ObjectFabric provides an API for extensions to register and interact with the transactional memory. Extensions can intercept transactions before they commit, or be notified after a commit. Logger is an extension which writes textual descriptions of commits after they occur. Extensions have access to the target transactional object, previous and current values, and initiating connection in a distributed setting, which can have the authenticated user. It allows Logger to create detailed descriptions like "User Joe changed Amount on Order from 4 to 5 from IP x.x.x.x at 4:30 PM".
 
 Replication is implemented as an extension. It intercepts transactions before or after commit, depending on if the machine if a client or master for this trunk. Transactions are serialized over the network, committed remotely, and acknowledgements are sent for clients. As objects on both machines are modified by equivalent transactions, they stay synchronized.
 
 ![Replication](wiki/images/replication2.png)
 
-Objects maintain a unique identity in each process, so if two replicas reference the same one, three objects will be created remotely. Clients contain a subset of their serverâ€™s object graph, and replication stops for an object when it gets garbage collected on the client. Objects are saved from garbage collection on the server as long as a client has a replica to maintain replication.
+Objects maintain a unique identity in each process, so if two replicas reference the same one, three objects will be created remotely. Clients contain a subset of their server's object graph, and replication stops for an object when it gets garbage collected on the client. Objects are saved from garbage collection on the server as long as a client has a replica to maintain replication.
 
 ![Replication](wiki/images/replication3.png)
 
