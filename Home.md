@@ -156,7 +156,7 @@ Replication starts when a transactional object is sent to another process. Here 
 
 ![API](wiki/images/replication.png)
 
-ObjectFabric does not support eventual consistency, every write on a distributed object is ordered by one server. For scalability purposes, objects can be partitioned. Each partition can have a different master. Partitions are called Trunks, by analogy with source control systems (C.f. Transactions).
+ObjectFabric does not support eventual consistency, every write on a distributed object is ordered by one server. For scalability purposes, objects can be partitioned. Each partition can have a different master. Partitions are called Trunks, by analogy with source control systems (cf. Transactions).
 
 Each process has a default trunk, created on start. By default, objects and transactions created locally are part of it. When a client connects to a server it can set the server's trunk as its new default, so that all objects and transactions created on the client are coordinated by the server.
 
@@ -346,7 +346,7 @@ ObjectFabric deployment tools are based on Apache Ant, which is a breeze to run 
 
 ### <a name="stm">Transactional Memory</a>
 
-ObjectFabric is based on a [Software Transactional Memory](http://en.wikipedia.org/wiki/Software_transactional_memory). Transactional memories are an attempt to simplify multithreaded programming and make software more robust. The idea is to use transactions when modifying memory, in the same way it can be done with a database.
+ObjectFabric is based on the [Software Transactional Memory](http://en.wikipedia.org/wiki/Software_transactional_memory) described in this [paper](wiki/Publications). Transactional memories are an attempt to simplify multithreaded programming and make software more robust. The idea is to use transactions when modifying memory, in the same way it can be done with a database.
 
 #### <a name="handling">Handling Failures</a>
 
