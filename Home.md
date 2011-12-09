@@ -220,7 +220,7 @@ ObjectFabric is inspired from source control systems, where branches are started
 
 ### <a name="reference">Reference</a>
 
-The [API Reference](http://objectfabric.com/javadoc) describes the Java version. The GWT version is almost identical. The .NET version is functionally equivalent but uses different conventions. Mainly, it uses properties and events, and asynchronous methods use `Task` instead of callbacks to be compatible with C# and VB `async`.
+The [API Reference](http://objectfabric.com/javadoc) ([zip](http://objectfabric.com/javadoc.zip)) describes the Java version. The GWT version is almost identical. The .NET version is functionally equivalent but uses different conventions. Mainly, it uses properties and events, and asynchronous methods use `Task` instead of callbacks to be compatible with C# and VB `async`.
 
 ## <a name="gettingStarted">Getting Started</a>
 
