@@ -31,9 +31,23 @@ The easiest way is to check the samples. The most complete set is for Java and c
 * Web: [JavaScript](https://github.com/objectfabric/objectfabric/tree/master/objectfabric.examples/js/src/main/webapp), [GWT](https://github.com/objectfabric/objectfabric/tree/master/objectfabric.examples)
 * [C#](https://github.com/objectfabric/objectfabric/tree/master/objectfabric.examples/csharp)
 
-####Download
+####Packages
 
-ObjectFabric is packaged using Maven for Java, Nuget for .NET, and zip files for JavaScript. Please check the [home page](objectfabric.org#try) for the latest version.
+<b>Zip</b> (JavaScript)
+
+[objectfabric-js.zip](https://github.com/downloads/objectfabric/objectfabric/objectfabric-js.zip)
+
+<b>Maven</b> (JVM, GWT, Android)
+
+`      <dependency>`<br>
+`            <groupId>org.objectfabric</groupId>`<br>
+`            <artifactId>objectfabric</artifactId>`<br>
+`            <version>0.9.1</version>`<br>
+`      </dependency>`<br>
+
+<b>Nuget</b> (.NET)
+
+[nuget.org/packages/ObjectFabric](http://nuget.org/packages/ObjectFabric)
 
 #<a name="implementations">Implementations</a>
 
@@ -43,15 +57,19 @@ ObjectFabric has an API for extensions. All platform-specific code is written as
 
 ####Shared
 
-All implementations support the main classes like Resource or Workspace. Resource values can be primitives like strings or integers, collections like maps and sets, or custom objects on the JVM and CLR. Each platform uses its conventions for base types, naming, callbacks etc.
+All implementations support the main classes like Resource or Workspace, and allow resource values to be primitives like strings or integers, or collections like maps and sets. Each platform uses its conventions for base types, naming, callbacks etc.
 
-####JVM and Google Web Toolkit
+Road Map
+
+* Expose synchronization conflicts, currently one version is picked arbitrarily.
+* Support iOS using maybe J2ObjC or MonoTouch
+
+####JVM, GWT and Android
 
 * Supports all primitive types, c.f. [Immutable](https://github.com/objectfabric/objectfabric/blob/master/objectfabric/api/src/main/java/org/objectfabric/Immutable.java) for the list.
 * java.util.Set, java.util.Map, typed arrays generated for each primitive type, and counters.
 * Custom objects can be defined through code generation for more complex data models.
 * WebSockets. On the JVM, sockets and standalone servers using [Netty](https://netty.io)
-* Can be loaded as a Tomcat servlet (alpha)
 * Resources can be stored in IndexedDB, file system and [SQLite](http://www.sqlite.org)
 
 Non-immutable types have listeners for change notification, e.g. for a map
@@ -63,18 +81,28 @@ Non-immutable types have listeners for change notification, e.g. for a map
         }
     }
 
+Road Map
+
+* Packaging as a Tomcat servlet (alpha)
+* Clustering support (alpha)
+
 ####JavaScript
 
 * Primitives are supported through [gwt-exporter](http://code.google.com/p/gwt-exporter). We only tested Strings and ints.
 * Maps, sets and arrays are custom objects, check the [sample](https://github.com/objectfabric/objectfabric/blob/master/objectfabric.examples/js/src/main/webapp/05objectmodel.html) for usage.
 * Caching and off-line support using IndexedDB.
-* WebSocket (no Comet fallback yet)
+* WebSocket
 
 Non-immutable types have callbacks, e.g. for a map
 
     map.onput(function(key) {
       var newValue = map.get(key);
     });
+
+Road Map
+
+* Comet fallback for old browsers
+* Server implementation over node.js
 
 ####CLR
 
@@ -91,13 +119,21 @@ Events, e.g. for a map
         object newValue = dictionary[key]);
     };
 
+Road Map
+
+* Offline support using SQLite
+* Server implementation
+* WinRT support
+
 #<a name="internals">Internals</a>
 
 ####Resource Versioning
 
 Web protocols do not currently have versioning support. [HTTP PATCH](http://tools.ietf.org/html/rfc5789) is a step in the right direction, but requires upgrading existing Web infrastructure. Other efforts like [WebDAV Versioning](http://www.webdav.org/deltav/protocol/draft-ietf-webdav-versioning-xx.7.htm) have the same constraints, they require special support from servers.
 
-ObjectFabric is trying the other approach of splitting resources into multiple versions, each of which is a regular immutable resource that can be transferred using existing protocols. Loading an ObjectFabric resource amounts to listing all versions at a given URI, getting the ones not already known by the client, and merging them.
+ObjectFabric is trying the other approach of splitting resources into multiple versions, each of which is a regular immutable resource that can be transferred using existing protocols. Loading an ObjectFabric resource amounts to listing all versions at a given URI, getting the ones not already known by the client, and merging them client side.
+
+Resource versions can be served by today's Web servers, but using ObjectFabric also server side adds performance, as clients can then use a protocol specialized for real-time transfer of versions.
 
 ####Ordering
 
