@@ -4,6 +4,6 @@ ObjectFabric has been used for a few projects during the course of its developme
 
 Another fun project was at a hackathon early 2012 with a team of awesome people. We wrote a kind of multi-player Angry Birds in a week-end, using OF as a backend. Very likely the only game with flying Eskimos, monocle penguins, bungee cords and exploding ice:
 
-<div>
-<iframe src="http://player.vimeo.com/video/40439570?badge=0" width="500" height="375" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe> <p><a href="http://vimeo.com/40439570">Eskimo Toss Trailer</a> from <a href="http://vimeo.com/user11222836">chris</a> on <a href="http://vimeo.com">Vimeo</a>.</p>
-</div>
+<a href="https://vimeo.com/40439570" target="_blank">
+ <img src="images/vimeo.png" width="498" height="374">
+</a>
