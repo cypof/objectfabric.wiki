@@ -39,11 +39,11 @@ The easiest way is to check the samples. The most complete set is for Java and c
 
 <b>Maven</b> (JVM, GWT, Android)
 
-`      <dependency>`<br>
-`            <groupId>org.objectfabric</groupId>`<br>
-`            <artifactId>objectfabric</artifactId>`<br>
-`            <version>0.9.1</version>`<br>
-`      </dependency>`<br>
+    <dependency>
+      <groupId>org.objectfabric</groupId>
+      <artifactId>objectfabric</artifactId>
+      <version>0.9.1</version>
+    </dependency>
 
 <b>Nuget</b> (.NET)
 
@@ -114,7 +114,7 @@ Road Map
 
 Events, e.g. for a map
 
-    dictionary.Added += (key) =>
+    dictionary.Added += key =>
     {
         object newValue = dictionary[key]);
     };
