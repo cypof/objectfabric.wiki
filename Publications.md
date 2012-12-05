@@ -1,3 +1,0 @@
-ObjectFabric is based on the following paper:
-
-<div class="acmdlitem" id="item1822331"><img src="http://dl.acm.org/images/oa.gif" width="25" height="25" border="0" alt="ACM DL Author-ize service" style="vertical-align:middle"/><a href="https://dl.acm.org/authorize?376996" title="Extensible software transactional memory">Extensible software transactional memory</a><div style="margin-left:25px"><a href="http://dl.acm.org/author_page.cfm?id=81466647657" >Cyprien No&#235;l</a><br />C3S2E '10 Proceedings of the Third C* Conference on Computer Science and Software Engineering,&nbsp;2010</div></div>
