@@ -1,12 +1,10 @@
-* <a href="wiki/Home#wiki-concepts">Concepts</a>
+* <a href="wiki/Home#wiki-versioning">Resource Versioning</a>
 * <a href="wiki/Home#wiki-internals">Internals</a>
 * <a href="wiki/Implementations">Implementations</a>
 
-#<a name="concepts">Concepts</a>
+#<a name="versioning">Resource Versioning</a>
 
 Please first check [objectfabric.org](http://objectfabric.org) for an overview.
-
-####Resource Versioning
 
 ObjectFabric's main proposition is to add versioning to resources, by keeping track of each change in an append-only way, instead of updating resources in-place.
 
