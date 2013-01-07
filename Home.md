@@ -37,7 +37,7 @@ Road Map
 ##<a name="js">JavaScript</a>
 
 * Supports primitives: strings, booleans, and numbers (mapped to doubles on other platforms).
-* Collections are mapped to custom objects, check [sample](https://github.com/objectfabric/objectfabric/blob/master/objectfabric.examples/js/src/main/webapp/05objectmodel.html) for usage.
+* Collections are mapped to custom objects, check [sample](https://github.com/objectfabric/objectfabric/blob/master/objectfabric.examples/js/src/main/js/clients/05objectmodel.html) for usage.
 * Caching and off-line support using IndexedDB.
 * Server using Node.js.
 
