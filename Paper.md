@@ -1,1 +1,1 @@
-This project is based on a paper described [here](https://dl.acm.org/authorize?376996).
+ObjectFabric is based on this [paper](https://dl.acm.org/authorize?376996).
